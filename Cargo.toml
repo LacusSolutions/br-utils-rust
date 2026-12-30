@@ -8,8 +8,8 @@ edition = "2021"
 rust-version = "1.84"
 authors = ["Julio L. Muller <juliolmuller@outlook.com>"]
 license = "MIT"
-repository = "https://github.com/LacusSolutions/br-utils-rs"
-homepage = "https://github.com/LacusSolutions/br-utils-rs"
+repository = "https://github.com/LacusSolutions/br-utils-rust"
+homepage = "https://github.com/LacusSolutions/br-utils-rust"
 keywords = ["cpf", "cnpj", "brazil", "brasil", "document"]
 categories = ["text-processing", "parsing"]
 
