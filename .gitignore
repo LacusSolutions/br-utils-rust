@@ -1,0 +1,18 @@
+# Cargo build output
+/target/
+
+# Library workspace: the lockfile is generated locally, not committed
+Cargo.lock
+
+# Local scratch
+.release/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env*
+!.env.example

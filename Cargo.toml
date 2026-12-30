@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["packages/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.84"
+authors = ["Julio L. Muller <juliolmuller@outlook.com>"]
+license = "MIT"
+repository = "https://github.com/LacusSolutions/br-utils-rs"
+homepage = "https://github.com/LacusSolutions/br-utils-rs"
+keywords = ["cpf", "cnpj", "brazil", "brasil", "document"]
+categories = ["text-processing", "parsing"]
+
+[workspace.dependencies]
+br-utils-commons = { version = "0.0.1", path = "packages/br-utils-commons" }
+cnpj-dv = { version = "0.0.1", path = "packages/cnpj-dv" }
+cnpj-fmt = { version = "0.0.1", path = "packages/cnpj-fmt" }
+cnpj-gen = { version = "0.0.1", path = "packages/cnpj-gen" }
+cnpj-val = { version = "0.0.1", path = "packages/cnpj-val" }
+cnpj-utils = { version = "0.0.1", path = "packages/cnpj-utils" }
+cpf-dv = { version = "0.0.1", path = "packages/cpf-dv" }
+cpf-fmt = { version = "0.0.1", path = "packages/cpf-fmt" }
+cpf-gen = { version = "0.0.1", path = "packages/cpf-gen" }
+cpf-val = { version = "0.0.1", path = "packages/cpf-val" }
+cpf-utils = { version = "0.0.1", path = "packages/cpf-utils" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
