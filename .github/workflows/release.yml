@@ -91,6 +91,15 @@ jobs:
           )
 
           for crate in "${CRATES[@]}"; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' \
+              -A "br-utils-rust-release-workflow" \
+              "https://crates.io/api/v1/crates/$crate/$VERSION")
+
+            if [[ "$status" == "200" ]]; then
+              echo "⏭️  $crate@$VERSION is already published, skipping"
+              continue
+            fi
+
             echo "📦 Publishing $crate@$VERSION"
             cargo publish -p "$crate"
           done
