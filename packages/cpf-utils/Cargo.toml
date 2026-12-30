@@ -1,0 +1,20 @@
+[package]
+name = "cpf-utils"
+description = "Utilities to deal with CPF (Brazilian Individual Taxpayer ID)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cpf-fmt.workspace = true
+cpf-gen.workspace = true
+cpf-val.workspace = true
