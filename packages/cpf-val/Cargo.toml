@@ -1,7 +1,7 @@
 [package]
 name = "cpf-val"
 description = "Utility to validate CPF (Brazilian Individual Taxpayer ID)"
-version.workspace = true
+version = "0.0.1"
 edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
@@ -15,5 +15,5 @@ categories.workspace = true
 workspace = true
 
 [dependencies]
-br-utils-commons.workspace = true
-cpf-dv.workspace = true
+br-utils-commons = { version = "0.0.1", path = "../br-utils-commons" }
+cpf-dv = { version = "0.0.1", path = "../cpf-dv" }
