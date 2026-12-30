@@ -8,8 +8,8 @@ Early pre-release scaffold (`0.0.1`). Every crate exports only a placeholder `he
 
 ## Layout
 
-- `Cargo.toml`: workspace members, shared package metadata, internal dependency versions, and workspace lints.
-- `packages/<crate>/`: one crate per package. `br-utils-commons`, `cpf-*`, `cnpj-*`, `br-utils`.
+- `Cargo.toml`: workspace members, shared package metadata, and workspace lints.
+- `packages/<crate>/`: one crate per package. `br-utils-commons`, `cpf-*`, `cnpj-*`, `br-utils`. Each crate declares its own `version` and internal dependencies (`version` + `path`) in its `Cargo.toml`, so crates are versioned and released independently.
 - Source: `packages/<crate>/src/lib.rs`; tests: `packages/<crate>/tests/`.
 - Each crate mirrors the LICENSE at its root.
 
@@ -35,5 +35,6 @@ Do not add per-crate build, lint, or format configuration; prefer the root `Carg
 
 - Conventional Commits with the crate directory as scope, for example `feat(cpf-dv): ...`; use `internal` for root-only changes when no crate scope fits.
 - Work on `main` only when the developer asks for direct commits; otherwise use a feature branch and PR.
-- Do not run `cargo publish`, create tags, or create GitHub Releases. Only the maintainer dispatches the release workflow.
-- Version `0.0.1` is a pre-release placeholder. Never add `.cursor/`, `.claude/`, or other local tooling to the repository.
+- Do not run `cargo publish`, create tags, or create GitHub Releases. Only the maintainer dispatches the release workflow, once per crate; tags and releases use the `<crate>@<version>` format.
+- Each crate starts at version `0.0.1` in its own `packages/<crate>/Cargo.toml`. When bumping a crate or changing an internal dependency requirement, update only the affected crates; publish upstream crates before dependents.
+- Never add `.cursor/`, `.claude/`, or other local tooling to the repository.

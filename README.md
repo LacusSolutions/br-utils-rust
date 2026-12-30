@@ -2,7 +2,7 @@
 
 Brazilian document utilities (CPF and CNPJ) for Rust, published to crates.io.
 
-> **Status:** early pre-release scaffold (`0.0.1`). Every crate currently exports a placeholder `hello_world()` function while the architecture and public APIs are defined.
+> **Status:** early pre-release scaffold (`0.0.1`). Every crate currently exports a placeholder `hello_world()` function while the architecture and public APIs are defined. Crates are versioned and released independently.
 
 ## Crates
 
@@ -21,7 +21,7 @@ Brazilian document utilities (CPF and CNPJ) for Rust, published to crates.io.
 | `cnpj-utils` | Utilities to deal with CNPJ (Brazilian Business Tax ID) |
 | `br-utils` | Utilities to deal with Brazilian documents (CPF and CNPJ) |
 
-All crates share the `0.0.1` pre-release version. Dependency direction follows the other BR Utils repositories:
+Each crate has its own version, declared in `packages/<crate>/Cargo.toml`; all crates currently start at `0.0.1`. Dependency direction follows the other BR Utils repositories:
 
 ```text
 br-utils-commons → {cpf,cnpj}-dv, {cpf,cnpj}-fmt
@@ -45,7 +45,7 @@ fn main() {
 
 ## Development
 
-The monorepo uses Cargo (Rust 1.84 as the minimum supported version, edition 2021). Shared package metadata, internal dependency versions, and lints live in the root `Cargo.toml`; each crate is a workspace member under `packages/<crate>/`.
+The monorepo uses Cargo (Rust 1.84 as the minimum supported version, edition 2021). Shared package metadata and lints live in the root `Cargo.toml`; each crate is a workspace member under `packages/<crate>/` and declares its own version and internal dependency requirements (`version` plus `path`).
 
 ```bash
 cargo test --workspace                   # run all tests
@@ -59,13 +59,19 @@ Source lives in `packages/<crate>/src`, integration tests in `packages/<crate>/t
 
 ## Publishing
 
-Releases run manually through the `Release and Publish to crates.io` GitHub Actions workflow (`.github/workflows/publish.yml`), which requires this repository secret:
+Each crate is versioned and released independently through the `Release and Publish to crates.io` GitHub Actions workflow (`.github/workflows/publish.yml`), which requires this repository secret:
 
 | Secret | Purpose |
 | ------ | ------- |
 | `CARGO_REGISTRY_TOKEN` | crates.io API token allowed to publish the crates |
 
-To release a new version, update `version` in `[workspace.package]` and the internal dependency versions in `[workspace.dependencies]` in the root `Cargo.toml`, commit the bump, and dispatch the workflow from `main`. The workflow publishes the crates in dependency order, then creates the GitHub Release.
+To release a crate:
+
+1. Bump `version` in `packages/<crate>/Cargo.toml` and commit it to `main`.
+2. If the crate adopts a new version of an internal dependency, update that dependency requirement in the crate's `Cargo.toml` and make sure the upstream crate is already published to crates.io.
+3. Dispatch the workflow from `main` and select the crate. The workflow runs the checks, verifies that the `<crate>@<version>` tag and crates.io version do not exist, publishes only that crate, and creates the GitHub Release and tag `<crate>@<version>`.
+
+Internal dependencies are declared per crate with both `version` and `path`; Cargo strips `path` when publishing and resolves the required version from crates.io. Publish upstream crates before dependents. While crates are at `0.0.x`, Cargo treats each patch as incompatible, so adopting an upstream bump requires updating the dependent crate's requirement and publishing it.
 
 ## License
 
