@@ -59,7 +59,7 @@ Source lives in `packages/<crate>/src`, integration tests in `packages/<crate>/t
 
 ## Publishing
 
-Releases run manually through the `Release and Publish to crates.io` GitHub Actions workflow (`.github/workflows/release.yml`), which requires this repository secret:
+Releases run manually through the `Release and Publish to crates.io` GitHub Actions workflow (`.github/workflows/publish.yml`), which requires this repository secret:
 
 | Secret | Purpose |
 | ------ | ------- |
